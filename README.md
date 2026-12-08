@@ -73,6 +73,24 @@ Oluşturma yanıtı `{ "data": { ... } }` biçiminde döner. İstek alanları ek
 
 `postman/TaskFlow.postman_collection.json` koleksiyonunu Postman'e içe aktarın. Koleksiyon, sağlık kontrolü ile görev oluşturma, listeleme, detay, güncelleme ve silme isteklerini içerir. Oluşturulan görev kimliği sonraki isteklerde koleksiyon değişkeni olarak kullanılır.
 
+## Postman test sonuçları
+
+8 Aralık 2026 tarihinde yerel sunucuda gerçekleştirilen yedi manuel API testinin tamamında beklenen HTTP durum kodu alındı. Test ekran görüntüleri teknik destek çalışması sırasında alınmıştır.
+
+| Test | HTTP yanıtı | Ekran görüntüsü |
+| --- | --- | --- |
+| Health Check | 200 OK | [Görüntü](docs/screenshots/01-health-check.png) |
+| Create Task | 201 Created | [Görüntü](docs/screenshots/02-create-task.png) |
+| List Tasks | 200 OK | [Görüntü](docs/screenshots/03-list-tasks.png) |
+| Filter Tasks | 200 OK | [Görüntü](docs/screenshots/04-filter-tasks.png) |
+| Get Task | 200 OK | [Görüntü](docs/screenshots/05-get-task.png) |
+| Update Task | 200 OK | [Görüntü](docs/screenshots/06-update-task.png) |
+| Delete Task | 200 OK | [Görüntü](docs/screenshots/07-delete-task.png) |
+
+[Ayrıntılı test raporu ve tüm ekran görüntüleri](docs/screenshots/README.md).
+
+Bu sonuçlar temel başarılı işlem senaryolarını kapsar; güvenlik, yük ve negatif senaryo testleri yapılmamıştır.
+
 ## Proje dosyaları
 
 - `src/app.js`: Express uygulama kurulumu ve middleware sırası
