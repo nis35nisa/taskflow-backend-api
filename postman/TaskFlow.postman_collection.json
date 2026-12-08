@@ -1,0 +1,61 @@
+{
+  "info": {
+    "_postman_id": "5e7e3640-629d-4c4b-90cc-789feb48bce2",
+    "name": "TaskFlow API",
+    "description": "TaskFlow görev yönetim sistemi REST API temel istekleri.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create task",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": ["pm.test('Task created', function () { pm.response.to.have.status(201); });", "const body = pm.response.json();", "pm.collectionVariables.set('taskId', body.data.id);"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Ödeme servisi API'sini hazırla\",\n  \"description\": \"Görev yönetimi uçları için ödeme servisini incele.\",\n  \"priority\": \"high\",\n  \"assignee\": \"Musa\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        },
+        {
+          "name": "List tasks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?page=1&limit=20" }
+        },
+        {
+          "name": "Filter tasks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?status=pending&priority=high&keyword=servis" }
+        },
+        {
+          "name": "Get task",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        },
+        {
+          "name": "Update task",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"in-progress\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Delete task",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        }
+      ]
+    }
+  ]
+}
